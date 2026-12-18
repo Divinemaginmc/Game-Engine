@@ -12,7 +12,7 @@ export function Brand({ compact = false }) {
   );
 }
 
-export function StepProgress({ current, label }) {
+export function StepProgress({ current, label, nextLabel }) {
   return (
     <div className="step-progress" aria-label={`Step ${current} of 2: ${label}`}>
       <div className="step-progress-copy">
@@ -23,7 +23,7 @@ export function StepProgress({ current, label }) {
         <span className={current >= 1 ? 'active' : ''} />
         <span className={current >= 2 ? 'active' : ''} />
       </div>
-      <small>{current === 1 ? 'Next: quick-start guide' : 'Next: playable preview'}</small>
+      <small>{nextLabel}</small>
     </div>
   );
 }

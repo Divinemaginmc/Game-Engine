@@ -1,140 +1,176 @@
+import { useState } from 'react';
 import {
   ArrowLeft,
-  ArrowRight,
+  BookOpen,
   Check,
-  Gamepad2,
+  ChevronDown,
+  ChevronRight,
+  FlaskConical,
+  Image,
   Keyboard,
-  Play,
-  Smartphone,
-  Sparkles,
-  Star,
-  Trophy,
-  User,
+  Lightbulb,
+  ListChecks,
+  Map,
+  NotebookPen,
+  Save,
+  Share2,
+  Target,
 } from 'lucide-react';
+import { categoryMeta } from '../data/assets.js';
+import { guideSteps } from '../data/guide.js';
 import { StepProgress } from './UI.jsx';
 
-const instructionItems = [
-  { id: 'runner', icon: User, number: '01', title: 'Meet your runner' },
-  { id: 'controls', icon: Keyboard, number: '02', title: 'Learn the controls' },
-  { id: 'goal', icon: Trophy, number: '03', title: 'Chase a high score' },
-];
+const stepIcons = {
+  idea: Target,
+  assets: Image,
+  rules: ListChecks,
+  controls: Keyboard,
+  level: Map,
+  testing: FlaskConical,
+  sharing: Share2,
+};
 
-export default function InstructionsScreen({
-  selection,
-  checked,
-  onToggle,
-  onBack,
-  onLaunch,
-}) {
-  const completedCount = Object.values(checked).filter(Boolean).length;
-  const allComplete = completedCount === instructionItems.length;
-  const progress = (completedCount / instructionItems.length) * 100;
+const categories = Object.keys(categoryMeta);
+
+export default function InstructionsScreen({ selection, completedSteps, onToggle, onBack }) {
+  const [expandedSteps, setExpandedSteps] = useState(() =>
+    Object.fromEntries(guideSteps.map((step, index) => [step.id, index === 0])),
+  );
+  const completedCount = Object.values(completedSteps).filter(Boolean).length;
+  const allComplete = completedCount === guideSteps.length;
+  const allExpanded = guideSteps.every((step) => expandedSteps[step.id]);
+  const progress = (completedCount / guideSteps.length) * 100;
+  const nextStep = guideSteps.find((step) => !completedSteps[step.id]);
+
+  const openStep = (id) => {
+    setExpandedSteps((current) => ({ ...current, [id]: true }));
+    window.requestAnimationFrame(() => {
+      document.getElementById(`guide-step-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
+
+  const toggleAll = () => {
+    const nextValue = !allExpanded;
+    setExpandedSteps(Object.fromEntries(guideSteps.map((step) => [step.id, nextValue])));
+  };
 
   return (
     <section className="screen instructions-screen">
       <div className="screen-heading">
         <div className="heading-copy">
-          <div className="eyebrow"><span>02</span> QUICK-START GUIDE</div>
-          <h1>Three small steps.<br /><em>One playable game.</em></h1>
-          <p>Read each card and mark it as understood. Your playable preview unlocks when all three are complete.</p>
+          <div className="eyebrow"><span>02</span> WRITTEN GAME-MAKING GUIDE</div>
+          <h1>How to make a game,<br /><em>one step at a time.</em></h1>
+          <p>Seven practical lessons turn your idea into a clear plan. Read, mark your progress, and return anytime—your work saves in this browser.</p>
         </div>
-        <StepProgress current={2} label="Follow the guide" />
+        <StepProgress current={2} label="Write your game plan" nextLabel="Progress saves in this browser" />
       </div>
 
       <div className="instructions-layout">
-        <div className="instruction-list">
-          <button
-            className={`instruction-card ${checked.runner ? 'is-complete' : ''}`}
-            onClick={() => onToggle('runner')}
-            aria-pressed={checked.runner}
-          >
-            <span className="instruction-topline">
-              <span className="instruction-number">{instructionItems[0].number}</span>
-              <span className="instruction-icon"><User size={21} /></span>
-              <span className="instruction-check">{checked.runner && <Check size={17} strokeWidth={3} />}</span>
-            </span>
-            <span className="instruction-body">
-              <strong>Meet your runner</strong>
-              <span><b>{selection.runner.name}</b> runs forward automatically. You only decide where to go—no code required.</span>
-              <span className="instruction-tag"><Sparkles size={13} /> Hero selected: {selection.runner.name}</span>
-            </span>
-            <span className="mark-label">{checked.runner ? 'Understood' : 'Tap when understood'} <Check size={14} /></span>
-          </button>
+        <div className="guide-list">
+          <div className="guide-toolbar">
+            <span><BookOpen size={15} /> 7 lessons · about 40 minutes · no playable preview</span>
+            <button onClick={toggleAll}>{allExpanded ? 'Collapse all' : 'Expand all'} <ChevronDown size={14} className={allExpanded ? 'rotated' : ''} /></button>
+          </div>
 
-          <button
-            className={`instruction-card ${checked.controls ? 'is-complete' : ''}`}
-            onClick={() => onToggle('controls')}
-            aria-pressed={checked.controls}
-          >
-            <span className="instruction-topline">
-              <span className="instruction-number">02</span>
-              <span className="instruction-icon"><Keyboard size={21} /></span>
-              <span className="instruction-check">{checked.controls && <Check size={17} strokeWidth={3} />}</span>
-            </span>
-            <span className="instruction-body">
-              <strong>Learn the controls</strong>
-              <span>Switch lanes and jump at the right moment. On touch screens, swipe or use the on-screen buttons.</span>
-              <span className="control-guide">
-                <span><span className="key-group"><kbd>←</kbd><kbd>→</kbd></span><small>or A / D to switch lanes</small></span>
-                <span><span className="key-group"><kbd>↑</kbd><kbd>Space</kbd></span><small>or W to jump</small></span>
-              </span>
-              <span className="instruction-tag"><Smartphone size={13} /> Swipe left, right, or up on the game</span>
-            </span>
-            <span className="mark-label">{checked.controls ? 'Understood' : 'Tap when understood'} <Check size={14} /></span>
-          </button>
+          {guideSteps.map((step) => {
+            const Icon = stepIcons[step.id];
+            const isComplete = completedSteps[step.id];
+            const isExpanded = expandedSteps[step.id];
+            const example = step.id === 'assets'
+              ? `Hero: ${selection.runner.name} · Collectible: ${selection.collectible.name} · Obstacle: ${selection.obstacle.name} · Background: ${selection.background.name}`
+              : step.example;
 
-          <button
-            className={`instruction-card ${checked.goal ? 'is-complete' : ''}`}
-            onClick={() => onToggle('goal')}
-            aria-pressed={checked.goal}
-          >
-            <span className="instruction-topline">
-              <span className="instruction-number">03</span>
-              <span className="instruction-icon"><Trophy size={21} /></span>
-              <span className="instruction-check">{checked.goal && <Check size={17} strokeWidth={3} />}</span>
-            </span>
-            <span className="instruction-body">
-              <strong>Chase a high score</strong>
-              <span>Collect <b>{selection.collectible.name}</b> items for +100 points. Dodge {selection.obstacle.name.toLowerCase()}s—the run gets faster as your score grows.</span>
-              <span className="score-example"><Star size={16} /> <b>+100</b> per collectible <span>·</span> One collision ends the run</span>
-            </span>
-            <span className="mark-label">{checked.goal ? 'Understood' : 'Tap when understood'} <Check size={14} /></span>
-          </button>
+            return (
+              <article
+                id={`guide-step-${step.id}`}
+                key={step.id}
+                className={`guide-card ${isExpanded ? 'is-expanded' : ''} ${isComplete ? 'is-complete' : ''}`}
+              >
+                <div className="guide-card-header">
+                  <button
+                    className="guide-expand"
+                    onClick={() => setExpandedSteps((current) => ({ ...current, [step.id]: !current[step.id] }))}
+                    aria-expanded={isExpanded}
+                    aria-controls={`guide-panel-${step.id}`}
+                  >
+                    <span className="guide-number">{step.number}</span>
+                    <span className="guide-step-icon"><Icon size={20} /></span>
+                    <span className="guide-heading"><strong>{step.title}</strong><small>{step.summary}</small></span>
+                    <span className="guide-duration">{step.duration}</span>
+                    <ChevronDown size={17} className={`guide-chevron ${isExpanded ? 'rotated' : ''}`} />
+                  </button>
+                  <button
+                    className="guide-complete"
+                    onClick={() => onToggle(step.id)}
+                    aria-pressed={isComplete}
+                    aria-label={`${isComplete ? 'Mark incomplete' : 'Mark complete'}: ${step.title}`}
+                  >
+                    <span>{isComplete && <Check size={14} strokeWidth={3} />}</span>
+                    <small>{isComplete ? 'Done' : 'Mark done'}</small>
+                  </button>
+                </div>
+
+                {isExpanded && (
+                  <div className="guide-body" id={`guide-panel-${step.id}`} role="region" aria-label={step.title}>
+                    {step.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                    <ul className="guide-bullets">
+                      {step.bullets.map((bullet) => <li key={bullet}><ChevronRight size={14} /><span>{bullet}</span></li>)}
+                    </ul>
+                    <div className="guide-example">
+                      <span>{step.exampleLabel}</span>
+                      <p>{example}</p>
+                    </div>
+                    <div className="guide-tip"><Lightbulb size={17} /><p><strong>Maker tip:</strong> {step.tip}</p></div>
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
 
-        <aside className="panel ready-panel">
-          <div className="ready-icon"><Gamepad2 size={30} /></div>
-          <span className="soft-badge">READY CHECK</span>
-          <h2>{allComplete ? 'Your game is ready!' : 'Almost game time'}</h2>
-          <p>{allComplete ? 'Everything is set. Launch your endless runner and chase a new high score.' : 'Complete all three guide cards to unlock the playable preview.'}</p>
+        <aside className="panel guide-sidebar">
+          <div className="blueprint-icon"><NotebookPen size={28} /></div>
+          <span className="soft-badge">{allComplete ? 'BLUEPRINT COMPLETE' : 'GAME-MAKING WORKBOOK'}</span>
+          <h2>{allComplete ? 'Your plan is complete!' : 'Your game blueprint'}</h2>
+          <p>{allComplete ? 'You have a practical plan to use with your preferred game-building tool.' : 'Complete each lesson as you turn your idea into a clear, testable plan.'}</p>
 
-          <div className="ready-progress-copy"><span>Guide progress</span><strong>{completedCount} / 3</strong></div>
+          <div className="ready-progress-copy" aria-live="polite"><span>Guide progress</span><strong>{completedCount} / {guideSteps.length}</strong></div>
           <div className="ready-progress-track"><span style={{ width: `${progress}%` }} /></div>
 
-          <div className="ready-checklist">
-            {instructionItems.map((item) => {
-              const Icon = item.icon;
+          <div className="guide-checklist">
+            {guideSteps.map((step) => {
+              const Icon = stepIcons[step.id];
               return (
-                <div key={item.id} className={checked[item.id] ? 'complete' : ''}>
-                  <span className="checklist-icon">{checked[item.id] ? <Check size={15} /> : <Icon size={15} />}</span>
-                  <span>{item.title}</span>
-                  <small>{checked[item.id] ? 'Done' : 'Pending'}</small>
-                </div>
+                <button key={step.id} className={completedSteps[step.id] ? 'complete' : ''} onClick={() => openStep(step.id)}>
+                  <span className="checklist-icon">{completedSteps[step.id] ? <Check size={14} /> : <Icon size={14} />}</span>
+                  <span>{step.shortTitle}</span>
+                  <ChevronRight size={12} />
+                </button>
               );
             })}
           </div>
 
-          <div className="ready-runner">
-            <img src={selection.runner.src} alt="" />
-            <span><small>NOW PLAYING AS</small><strong>{selection.runner.name}</strong></span>
-            <span className="live-badge"><span /> READY</span>
+          <div className="blueprint-assets">
+            <h3>Asset references</h3>
+            {categories.map((category) => (
+              <div key={category}>
+                <span><img src={selection[category].src} alt="" /></span>
+                <p><small>{categoryMeta[category].label}</small><strong>{selection[category].name}</strong></p>
+              </div>
+            ))}
           </div>
 
-          <button className="primary-button full-width" disabled={!allComplete} onClick={onLaunch}>
-            <Play size={17} fill="currentColor" /> Open playable preview <ArrowRight size={18} />
-          </button>
-          <button className="secondary-button full-width" onClick={onBack}><ArrowLeft size={16} /> Back to assets</button>
-          <p className="panel-footnote">Tip: press P or Escape to pause during a run.</p>
+          <div className="guide-save-note"><Save size={15} /><span>Asset choices and completed lessons save automatically when browser storage is available.</span></div>
+
+          {nextStep ? (
+            <button className="primary-button full-width" onClick={() => openStep(nextStep.id)}>
+              Open next lesson <ChevronRight size={17} />
+            </button>
+          ) : (
+            <div className="blueprint-complete"><Check size={17} /> Ready for your game-building tool</div>
+          )}
+          <button className="secondary-button full-width" onClick={onBack}><ArrowLeft size={16} /> Back to asset workshop</button>
+          <p className="panel-footnote">V2 is a written planning workbook. It does not export a playable game.</p>
         </aside>
       </div>
     </section>

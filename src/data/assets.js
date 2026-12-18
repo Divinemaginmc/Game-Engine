@@ -130,20 +130,20 @@ const sunsetBg = svg(`
 
 export const categoryMeta = {
   runner: {
-    label: 'Runner',
-    description: 'Choose the hero who will run through your game.',
+    label: 'Hero',
+    description: 'Choose the main character for your game idea.',
   },
   collectible: {
     label: 'Collectible',
-    description: 'Pick the rewarding object players will chase.',
+    description: 'Pick a rewarding object for your game plan.',
   },
   obstacle: {
     label: 'Obstacle',
-    description: 'Choose what players must jump over or avoid.',
+    description: 'Choose a challenge for players to overcome.',
   },
   background: {
     label: 'Background',
-    description: 'Set the world your runner will call home.',
+    description: 'Choose the world for your game idea.',
   },
 };
 

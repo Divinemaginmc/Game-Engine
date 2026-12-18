@@ -1,11 +1,9 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   BookOpen,
   Check,
   ChevronRight,
-  Gamepad2,
   Info,
-  Lock,
   Package,
   RotateCcw,
   Sparkles,
@@ -13,22 +11,21 @@ import {
 } from 'lucide-react';
 import AssetsScreen from './components/AssetsScreen.jsx';
 import InstructionsScreen from './components/InstructionsScreen.jsx';
-import RunnerGame from './components/RunnerGame.jsx';
 import { Brand } from './components/UI.jsx';
 import { createDefaultLibrary, createDefaultSelection } from './data/assets.js';
+import { createInitialProgress } from './data/guide.js';
+import { clearStoredProject, loadStoredProject, saveStoredProject } from './data/storage.js';
 
-const initialChecked = { runner: false, controls: false, goal: false };
 const allowedImageTypes = ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/svg+xml'];
 
 export default function App() {
-  const [library, setLibrary] = useState(createDefaultLibrary);
-  const [selection, setSelection] = useState(createDefaultSelection);
+  const [initialProject] = useState(loadStoredProject);
+  const [library, setLibrary] = useState(() => initialProject?.library ?? createDefaultLibrary());
+  const [selection, setSelection] = useState(() => initialProject?.selection ?? createDefaultSelection());
+  const [completedSteps, setCompletedSteps] = useState(() => initialProject?.progress ?? createInitialProgress());
   const [step, setStep] = useState('assets');
-  const [checked, setChecked] = useState(initialChecked);
   const [toast, setToast] = useState(null);
-  const [bestScore, setBestScore] = useState(0);
-  const guideComplete = Object.values(checked).every(Boolean);
-  const selectedAssets = useMemo(() => ({ ...selection }), [selection]);
+  const [saveStatus, setSaveStatus] = useState('saved');
 
   const notify = useCallback((message, type = 'success') => {
     setToast({ message, type, id: Date.now() });
@@ -40,11 +37,12 @@ export default function App() {
     return () => window.clearTimeout(timeout);
   }, [toast]);
 
+  useEffect(() => {
+    const saved = saveStoredProject({ library, selection, progress: completedSteps });
+    setSaveStatus(saved ? 'saved' : 'error');
+  }, [library, selection, completedSteps]);
+
   const navigate = (nextStep) => {
-    if (nextStep === 'play' && !guideComplete) {
-      notify('Complete all three guide cards to unlock the playable preview.', 'info');
-      return;
-    }
     setStep(nextStep);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -81,53 +79,47 @@ export default function App() {
         [category]: [asset, ...current[category]],
       }));
       setSelection((current) => ({ ...current, [category]: asset }));
-      notify(`${asset.name} is now your selected artwork.`);
+      notify(`${asset.name} is now part of your saved asset plan.`);
     };
     reader.onerror = () => notify('We could not read that image. Please try another file.', 'error');
     reader.readAsDataURL(file);
   };
 
   const handleReset = () => {
-    const confirmed = window.confirm('Reset SnapCraft Engine? This removes uploaded artwork and clears the guide and session high score.');
+    const confirmed = window.confirm('Reset SnapCraft Engine? This removes saved artwork and clears all guide progress from this browser.');
     if (!confirmed) return;
+    clearStoredProject();
     setLibrary(createDefaultLibrary());
     setSelection(createDefaultSelection());
-    setChecked(initialChecked);
-    setBestScore(0);
+    setCompletedSteps(createInitialProgress());
     setStep('assets');
-    notify('Project reset. Fresh placeholders are ready.', 'info');
+    notify('Project reset. Fresh placeholders and a new guide are ready.', 'info');
   };
-
-  const handleGameOver = useCallback((score) => {
-    setBestScore((current) => Math.max(current, score));
-  }, []);
 
   const navItems = [
     { id: 'assets', label: 'Assets', caption: 'Choose your art', icon: Package, number: '01' },
-    { id: 'instructions', label: 'Instructions', caption: 'Learn the basics', icon: BookOpen, number: '02' },
-    { id: 'play', label: 'Play preview', caption: 'Test your game', icon: Gamepad2, number: '03', locked: !guideComplete },
+    { id: 'instructions', label: 'Instructions', caption: 'Write your game plan', icon: BookOpen, number: '02' },
   ];
 
   return (
     <div className="app-shell">
       <aside className="sidebar">
         <Brand />
-        <div className="sidebar-section-label">BUILD WORKSPACE</div>
-        <nav className="main-nav" aria-label="Game building steps">
+        <div className="sidebar-section-label">PLANNING WORKSPACE</div>
+        <nav className="main-nav" aria-label="Game planning steps">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = step === item.id;
             return (
               <button
                 key={item.id}
-                className={`nav-item ${active ? 'active' : ''} ${item.locked ? 'locked' : ''}`}
+                className={`nav-item ${active ? 'active' : ''}`}
                 onClick={() => navigate(item.id)}
                 aria-current={active ? 'step' : undefined}
-                aria-disabled={item.locked}
               >
                 <span className="nav-item-icon"><Icon size={19} /></span>
                 <span className="nav-item-copy"><strong>{item.label}</strong><small>{item.caption}</small></span>
-                {item.locked ? <Lock className="nav-lock" size={14} /> : <span className="nav-number">{item.number}</span>}
+                <span className="nav-number">{item.number}</span>
               </button>
             );
           })}
@@ -137,26 +129,32 @@ export default function App() {
         <div className="maker-card">
           <span className="maker-icon"><Sparkles size={19} /></span>
           <strong>Made for makers</strong>
-          <p>Pick. Learn. Play.<br />That’s the whole workflow.</p>
+          <p>Pick. Plan. Create.<br />One small step at a time.</p>
           <span className="maker-tag">NO CODE REQUIRED</span>
         </div>
         <button className="reset-button" onClick={handleReset}><RotateCcw size={14} /> Reset project</button>
-        <div className="sidebar-version">SNAPCRAFT ENGINE <span>v0.1</span></div>
+        <div className="sidebar-version">SNAPCRAFT ENGINE <span>v0.2</span></div>
       </aside>
 
       <div className="workspace">
         <header className="topbar">
           <div className="mobile-brand"><Brand compact /></div>
           <div className="project-crumb">
-            <span>Workspace</span><ChevronRight size={14} /><strong>Subway runner</strong><span className="prototype-badge">PROTOTYPE</span>
+            <span>Workspace</span><ChevronRight size={14} /><strong>My game plan</strong><span className="prototype-badge">V2 WORKBOOK</span>
           </div>
           <div className="topbar-actions">
-            <span className="session-badge"><span /> Session only</span>
-            <button className="guide-button" onClick={() => navigate('instructions')}><BookOpen size={16} /> Quick guide</button>
+            <span
+              className={`session-badge save-status ${saveStatus === 'error' ? 'save-error' : ''}`}
+              role="status"
+              title={saveStatus === 'saved' ? 'Asset choices and guide progress are saved in this browser.' : 'Browser storage is full or unavailable. Recent changes may not survive a refresh.'}
+            >
+              <span /> {saveStatus === 'saved' ? 'Saved in browser' : 'Session only'}
+            </span>
+            <button className="guide-button" onClick={() => navigate('instructions')}><BookOpen size={16} /> Written guide</button>
           </div>
         </header>
 
-        <main className={`main-content ${step === 'play' ? 'play-content' : ''}`}>
+        <main className="main-content">
           {step === 'assets' && (
             <AssetsScreen
               library={library}
@@ -169,31 +167,22 @@ export default function App() {
           {step === 'instructions' && (
             <InstructionsScreen
               selection={selection}
-              checked={checked}
-              onToggle={(id) => setChecked((current) => ({ ...current, [id]: !current[id] }))}
+              completedSteps={completedSteps}
+              onToggle={(id) => setCompletedSteps((current) => ({ ...current, [id]: !current[id] }))}
               onBack={() => navigate('assets')}
-              onLaunch={() => navigate('play')}
-            />
-          )}
-          {step === 'play' && guideComplete && (
-            <RunnerGame
-              assets={selectedAssets}
-              bestScore={bestScore}
-              onGameOver={handleGameOver}
-              onExit={() => navigate('instructions')}
             />
           )}
         </main>
 
-        <footer className="app-footer"><span>SnapCraft Engine · Codeless 2D prototyping</span><span>Pick <b>→</b> Learn <b>→</b> Play</span></footer>
+        <footer className="app-footer"><span>SnapCraft Engine · No-code game planning</span><span>Choose <b>→</b> Learn <b>→</b> Create</span></footer>
       </div>
 
-      <nav className="mobile-nav" aria-label="Mobile game building steps">
+      <nav className="mobile-nav" aria-label="Mobile game planning steps">
         {navItems.map((item) => {
           const Icon = item.icon;
           return (
-            <button key={item.id} className={step === item.id ? 'active' : ''} onClick={() => navigate(item.id)} aria-disabled={item.locked}>
-              <span><Icon size={20} />{item.locked && <Lock className="mobile-lock" size={10} />}</span>
+            <button key={item.id} className={step === item.id ? 'active' : ''} onClick={() => navigate(item.id)}>
+              <span><Icon size={20} /></span>
               <small>{item.label}</small>
             </button>
           );

@@ -46,10 +46,10 @@ export default function AssetsScreen({
       <div className="screen-heading">
         <div className="heading-copy">
           <div className="eyebrow"><span>01</span> ASSET WORKSHOP</div>
-          <h1>Your game. Your assets.<br /><em>Zero code.</em></h1>
-          <p>Pick a temporary cartoon or upload your own art. Every choice appears in your playable runner.</p>
+          <h1>Plan your game. Choose assets.<br /><em>Zero code.</em></h1>
+          <p>Pick temporary cartoons or upload your own art. Your choices become part of a browser-saved game plan.</p>
         </div>
-        <StepProgress current={1} label="Choose assets" />
+        <StepProgress current={1} label="Choose assets" nextLabel="Next: written game-making guide" />
       </div>
 
       <div className="assets-layout">
@@ -115,7 +115,7 @@ export default function AssetsScreen({
             <button className="asset-card upload-card" onClick={() => fileInputRef.current?.click()}>
               <span className="upload-icon"><Upload size={25} /></span>
               <strong>Upload your own</strong>
-              <small>Replace this category’s art</small>
+              <small>Add art to this category</small>
               <span className="upload-action">Choose image <ArrowRight size={14} /></span>
             </button>
             <input
@@ -129,22 +129,18 @@ export default function AssetsScreen({
             />
           </div>
 
-          <div className="upload-note"><Info size={15} /> PNG, JPG, WEBP, GIF or SVG · Maximum 5 MB · Stored for this session only</div>
+          <div className="upload-note"><Info size={15} /> PNG, JPG, WEBP, GIF or SVG · Maximum 5 MB · Saved in this browser when storage allows</div>
         </div>
 
-        <aside className="panel setup-panel">
+        <aside className="panel setup-panel asset-plan-panel">
           <div className="panel-header compact">
-            <div><h2>Live setup</h2><p>Your game at a glance</p></div>
-            <span className="live-badge"><span /> 2D</span>
+            <div><h2>Asset plan</h2><p>Your visual reference</p></div>
+            <span className="soft-badge">2D PLAN</span>
           </div>
 
-          <div className="mini-game" aria-label="Preview of selected game assets">
-            <img className="mini-background" src={selection.background.src} alt="" />
-            <div className="mini-road"><span /><span /></div>
-            <img className="mini-obstacle" src={selection.obstacle.src} alt="" />
-            <img className="mini-collectible" src={selection.collectible.src} alt="" />
-            <img className="mini-runner" src={selection.runner.src} alt="" />
-            <span className="preview-label">LIVE PREVIEW</span>
+          <div className="asset-plan-intro">
+            <Sparkles size={18} />
+            <p>These four choices will appear in your written guide. V2 is a planning workbook, not a playable preview.</p>
           </div>
 
           <div className="selection-list">
@@ -162,13 +158,13 @@ export default function AssetsScreen({
           </div>
 
           <div className="game-specs">
-            <span>3 lanes</span><span>Endless</span><span>Keys + touch</span>
+            <span>4 categories</span><span>Asset reference</span><span>No code</span>
           </div>
 
           <button className="primary-button full-width" onClick={onContinue}>
-            Continue to instructions <ArrowRight size={18} />
+            Continue to written guide <ArrowRight size={18} />
           </button>
-          <p className="panel-footnote">No coding, accounts, or downloads needed.</p>
+          <p className="panel-footnote">Next, turn your idea into clear rules and a level plan.</p>
         </aside>
       </div>
     </section>

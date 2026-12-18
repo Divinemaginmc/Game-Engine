@@ -2611,6 +2611,655 @@ kbd {
   }
 }
 
+/* V2 written workbook */
+.save-status {
+  transition: color 160ms ease;
+}
+
+.save-status.save-error {
+  color: #fbbf24;
+}
+
+.save-status.save-error > span {
+  background: #fbbf24;
+  box-shadow: 0 0 9px rgba(251, 191, 36, 0.55);
+}
+
+.asset-plan-panel {
+  display: block !important;
+}
+
+.asset-plan-panel .selection-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 15px;
+}
+
+.asset-plan-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px;
+  color: #7f95ab;
+  background: rgba(34, 211, 238, 0.04);
+  border: 1px solid rgba(34, 211, 238, 0.12);
+  border-radius: 10px;
+}
+
+.asset-plan-intro svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--cyan);
+}
+
+.asset-plan-intro p {
+  margin: 0;
+  font-size: 9px;
+  line-height: 1.65;
+}
+
+.guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.guide-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 3px 3px;
+  color: #60758d;
+  font-size: 9px;
+}
+
+.guide-toolbar > span,
+.guide-toolbar > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.guide-toolbar > button {
+  padding: 6px 8px;
+  color: #7ccbd8;
+  font-size: 9px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.guide-toolbar > button:hover {
+  color: var(--cyan-light);
+  background: rgba(34, 211, 238, 0.06);
+}
+
+.rotated {
+  transform: rotate(180deg);
+}
+
+.guide-card {
+  overflow: hidden;
+  scroll-margin-top: 96px;
+  background: linear-gradient(145deg, rgba(17, 28, 46, 0.97), rgba(12, 21, 36, 0.97));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.guide-card.is-expanded {
+  background: linear-gradient(145deg, rgba(19, 32, 52, 0.98), rgba(12, 21, 36, 0.98));
+  border-color: rgba(103, 232, 249, 0.25);
+}
+
+.guide-card.is-complete {
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+.guide-card-header {
+  display: flex;
+  align-items: stretch;
+}
+
+.guide-expand {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 17px 14px 17px 18px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+}
+
+.guide-expand:hover {
+  background: rgba(148, 163, 184, 0.025);
+}
+
+.guide-number {
+  flex: 0 0 auto;
+  color: #4f637b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+}
+
+.guide-step-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  color: #7f93ab;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.is-expanded .guide-step-icon {
+  color: var(--cyan);
+  background: rgba(34, 211, 238, 0.07);
+  border-color: rgba(34, 211, 238, 0.16);
+}
+
+.is-complete .guide-step-icon {
+  color: var(--success);
+  background: rgba(52, 211, 153, 0.07);
+  border-color: rgba(52, 211, 153, 0.16);
+}
+
+.guide-heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.guide-heading strong {
+  color: #dce7f2;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.guide-heading small {
+  color: #71859c;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.guide-duration {
+  flex: 0 0 auto;
+  padding: 4px 7px;
+  color: #61768e;
+  font-size: 7px;
+  white-space: nowrap;
+  background: rgba(148, 163, 184, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.09);
+  border-radius: 5px;
+}
+
+.guide-chevron {
+  flex: 0 0 auto;
+  color: #5d738b;
+  transition: transform 160ms ease;
+}
+
+.guide-complete {
+  display: flex;
+  flex: 0 0 64px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  color: #60758d;
+  background: rgba(7, 14, 25, 0.28);
+  border: 0;
+  border-left: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.guide-complete:hover {
+  color: #b8c9da;
+  background: rgba(148, 163, 184, 0.04);
+}
+
+.guide-complete > span {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid #3a4e65;
+  border-radius: 50%;
+}
+
+.guide-complete small {
+  font-size: 7px;
+}
+
+.is-complete .guide-complete {
+  color: var(--success);
+}
+
+.is-complete .guide-complete > span {
+  color: #06231b;
+  background: var(--success);
+  border-color: #6ee7b7;
+}
+
+.guide-body {
+  padding: 0 22px 20px 79px;
+  animation: guide-body-in 180ms ease both;
+}
+
+@keyframes guide-body-in {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.guide-body > p {
+  max-width: 760px;
+  margin: 0 0 11px;
+  color: #91a2b8;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.guide-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin: 15px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: #a7b7c9;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.guide-bullets li svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--cyan);
+}
+
+.guide-example {
+  margin-top: 15px;
+  padding: 13px 15px;
+  background: rgba(34, 211, 238, 0.04);
+  border: 1px solid rgba(34, 211, 238, 0.12);
+  border-left: 3px solid var(--cyan);
+  border-radius: 9px;
+}
+
+.guide-example > span {
+  color: #65b7c5;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.guide-example p {
+  margin: 6px 0 0;
+  color: #c0d4e2;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.guide-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 12px;
+  color: #8299af;
+}
+
+.guide-tip svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: #fbbf24;
+}
+
+.guide-tip p {
+  margin: 0;
+  font-size: 9px;
+  line-height: 1.65;
+}
+
+.guide-tip strong {
+  color: #c6d5e4;
+}
+
+.guide-sidebar {
+  position: sticky;
+  top: 96px;
+  min-width: 0;
+  padding: 20px;
+  text-align: center;
+}
+
+.blueprint-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  margin: 2px auto 14px;
+  place-items: center;
+  color: var(--cyan);
+  background: radial-gradient(circle at 35% 25%, rgba(103, 232, 249, 0.18), rgba(34, 211, 238, 0.06));
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(34, 211, 238, 0.08);
+  transform: rotate(-3deg);
+}
+
+.guide-sidebar > .soft-badge {
+  margin: 0 auto;
+}
+
+.guide-sidebar h2 {
+  margin: 13px 0 7px;
+  font-size: 20px;
+  letter-spacing: -0.035em;
+}
+
+.guide-sidebar > p {
+  max-width: 265px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.guide-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 16px 0;
+  text-align: left;
+}
+
+.guide-checklist > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 8px;
+  color: #73869e;
+  font-size: 9px;
+  text-align: left;
+  background: rgba(7, 14, 25, 0.42);
+  border: 1px solid rgba(148, 163, 184, 0.08);
+  border-radius: 8px;
+}
+
+.guide-checklist > button:hover {
+  color: #c2d3e2;
+  background: rgba(34, 211, 238, 0.045);
+  border-color: rgba(34, 211, 238, 0.16);
+}
+
+.guide-checklist > button.complete {
+  color: #a9d8ce;
+  border-color: rgba(52, 211, 153, 0.13);
+}
+
+.guide-checklist > button > span:nth-child(2) {
+  flex: 1;
+}
+
+.guide-checklist > button > svg {
+  color: #465d74;
+}
+
+.guide-checklist .checklist-icon {
+  width: 23px;
+  height: 23px;
+}
+
+.guide-checklist .complete .checklist-icon {
+  color: var(--success);
+  background: rgba(52, 211, 153, 0.08);
+}
+
+.blueprint-assets {
+  margin-bottom: 14px;
+  padding-top: 14px;
+  text-align: left;
+  border-top: 1px solid rgba(148, 163, 184, 0.09);
+}
+
+.blueprint-assets h3 {
+  margin: 0 0 8px;
+  color: #6c8198;
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.blueprint-assets > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 0;
+}
+
+.blueprint-assets > div > span {
+  display: grid;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  overflow: hidden;
+  background: #0a1322;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.blueprint-assets img {
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  object-fit: contain;
+}
+
+.blueprint-assets p {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  margin: 0;
+}
+
+.blueprint-assets small {
+  color: #566d84;
+  font-size: 7px;
+}
+
+.blueprint-assets strong {
+  overflow: hidden;
+  color: #b7c8d9;
+  font-size: 9px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guide-save-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 13px;
+  padding: 10px;
+  color: #6f879d;
+  font-size: 8px;
+  line-height: 1.55;
+  text-align: left;
+  background: rgba(34, 211, 238, 0.035);
+  border: 1px solid rgba(34, 211, 238, 0.1);
+  border-radius: 8px;
+}
+
+.guide-save-note svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--cyan);
+}
+
+.guide-sidebar .secondary-button {
+  margin-top: 8px;
+}
+
+.blueprint-complete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px;
+  color: var(--success);
+  font-size: 9px;
+  background: rgba(52, 211, 153, 0.06);
+  border: 1px solid rgba(52, 211, 153, 0.16);
+  border-radius: 9px;
+}
+
+@media (max-width: 980px) {
+  .guide-sidebar {
+    position: static;
+  }
+
+  .guide-checklist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .blueprint-assets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+  }
+
+  .blueprint-assets h3 {
+    grid-column: 1 / -1;
+  }
+
+  .guide-sidebar > .primary-button,
+  .guide-sidebar > .secondary-button,
+  .guide-sidebar > .blueprint-complete {
+    max-width: 380px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .mobile-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guide-expand {
+    gap: 9px;
+    padding: 14px 10px 14px 13px;
+  }
+
+  .guide-step-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .guide-heading strong {
+    font-size: 12px;
+  }
+
+  .guide-heading small {
+    font-size: 8px;
+  }
+
+  .guide-duration {
+    display: none;
+  }
+
+  .guide-complete {
+    flex-basis: 52px;
+  }
+
+  .guide-complete small {
+    display: none;
+  }
+
+  .guide-body {
+    padding: 0 15px 16px;
+  }
+
+  .guide-bullets {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-toolbar {
+    align-items: flex-start;
+    font-size: 8px;
+  }
+
+  .guide-toolbar > span {
+    max-width: 250px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 480px) {
+  .guide-number {
+    display: none;
+  }
+
+  .guide-expand {
+    gap: 8px;
+    padding: 13px 8px 13px 11px;
+  }
+
+  .guide-step-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .guide-heading strong {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .guide-heading small {
+    display: none;
+  }
+
+  .guide-complete {
+    flex-basis: 43px;
+    padding: 8px 5px;
+  }
+
+  .guide-toolbar > span {
+    max-width: 205px;
+  }
+
+  .guide-checklist,
+  .blueprint-assets {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-sidebar {
+    padding: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
